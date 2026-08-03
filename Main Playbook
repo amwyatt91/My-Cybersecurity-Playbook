@@ -1,6 +1,8 @@
 # Cybersecurity Playbook: A General Reference
 
+*A working reference for building foundational knowledge and navigating a cybersecurity career.*
 
+---
 
 ## How to Use This Playbook
 
@@ -11,6 +13,42 @@ This isn't a step-by-step manual for one job — it's a map of the field. Use it
 - Build a study and certification plan
 
 Revisit and annotate it as you gain hands-on experience — a reference like this gets more useful the more you overwrite it with your own notes.
+
+---
+
+## Table of Contents
+
+1. [Foundational Principles](#1-foundational-principles)
+2. [Core Frameworks & Standards](#2-core-frameworks--standards)
+3. [Core Security Domains](#3-core-security-domains)
+4. [The Attacker's Playbook (Conceptual, Not Operational)](#4-the-attackers-playbook-conceptual-not-operational)
+5. [Incident Response Lifecycle](#5-incident-response-lifecycle)
+6. [Risk Management Basics](#6-risk-management-basics)
+7. [Tooling Landscape (Categories to Know)](#7-tooling-landscape-categories-to-know)
+8. [Getting Hands-On (as a Student)](#8-getting-hands-on-as-a-student)
+9. [Certifications by Career Stage](#9-certifications-by-career-stage)
+10. [Continuous Learning Resources](#10-continuous-learning-resources)
+11. [Networking & Protocols Cheat Sheet](#11-networking--protocols-cheat-sheet)
+12. [Command-Line & Tool Cheat Sheets](#12-command-line--tool-cheat-sheets)
+13. [Windows Security Event ID Reference](#13-windows-security-event-id-reference)
+14. [Log Analysis / SIEM Query Patterns (Tool-Agnostic)](#14-log-analysis--siem-query-patterns-tool-agnostic)
+15. [Cloud Security Checklist](#15-cloud-security-checklist)
+16. [Linux Permissions & Privilege Cheat Sheet](#16-linux-permissions--privilege-cheat-sheet)
+17. [Active Directory: Defensive Concepts](#17-active-directory-defensive-concepts)
+18. [Phishing & Social Engineering Red Flags](#18-phishing--social-engineering-red-flags)
+19. [CMD Prompt Troubleshooting Commands](#19-cmd-prompt-troubleshooting-commands)
+20. [Basic Troubleshooting: Windows vs. macOS](#20-basic-troubleshooting-windows-vs-macos)
+21. [General Troubleshooting Methodology](#21-general-troubleshooting-methodology)
+22. [Common Helpdesk / Entry-Level Support Scenarios](#22-common-helpdesk--entry-level-support-scenarios)
+23. [Malware Types & Indicators Glossary](#23-malware-types--indicators-glossary)
+24. [Ticket & Incident Documentation Best Practices](#24-ticket--incident-documentation-best-practices)
+25. [Escalation Guidelines: When a Ticket Becomes a Security Incident](#25-escalation-guidelines-when-a-ticket-becomes-a-security-incident)
+26. [Mobile Device (iOS / Android) Basic Troubleshooting](#26-mobile-device-ios--android-basic-troubleshooting)
+27. [Acronym Glossary (Quick Lookup)](#27-acronym-glossary-quick-lookup)
+28. [Entry-Level Interview Prep: Common Questions](#28-entry-level-interview-prep-common-questions)
+29. [Kali Linux / Common Security Tools Reference](#29-kali-linux--common-security-tools-reference)
+
+[Quick-Reference Summary](#quick-reference-summary)
 
 ---
 
