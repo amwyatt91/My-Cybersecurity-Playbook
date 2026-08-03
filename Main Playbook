@@ -1,0 +1,753 @@
+# Cybersecurity Playbook: A General Reference
+
+
+
+## How to Use This Playbook
+
+This isn't a step-by-step manual for one job — it's a map of the field. Use it to:
+- Understand the frameworks and vocabulary that show up in interviews and on the job
+- See how the major security domains fit together
+- Identify which areas interest you enough to specialize in
+- Build a study and certification plan
+
+Revisit and annotate it as you gain hands-on experience — a reference like this gets more useful the more you overwrite it with your own notes.
+
+---
+
+## 1. Foundational Principles
+
+**The CIA Triad** — the core goal of almost all security work:
+- **Confidentiality** — only authorized people/systems can access data
+- **Integrity** — data and systems aren't altered without authorization
+- **Availability** — systems and data are accessible when needed
+
+**Related concepts worth internalizing early:**
+- **AAA** — Authentication, Authorization, Accounting
+- **Defense in depth** — layered controls so no single failure is catastrophic
+- **Least privilege** — accounts/processes get only the access they need
+- **Zero Trust** — never trust, always verify, regardless of network location
+- **Attack surface** — everything an attacker could potentially target; smaller is generally better
+- **Risk = Likelihood × Impact** — the basic lens for prioritizing what to fix first
+
+---
+
+## 2. Core Frameworks & Standards
+
+You don't need to memorize these, but you should recognize them and know roughly what each is for — they come up constantly in job postings and interviews.
+
+| Framework | What It's For |
+|---|---|
+| **NIST Cybersecurity Framework (CSF 2.0)** | High-level org-wide framework: Govern, Identify, Protect, Detect, Respond, Recover |
+| **NIST SP 800-53** | Detailed security/privacy control catalog, used heavily in US federal/government contexts |
+| **ISO/IEC 27001** | International standard for information security management systems (ISMS); often tied to certification/audit |
+| **CIS Critical Security Controls (v8)** | Prioritized, practical list of controls — good starting point for "what should we actually do" |
+| **MITRE ATT&CK** | Knowledge base of real-world attacker tactics, techniques, and procedures (TTPs); used for threat modeling, detection engineering, red/blue team work |
+| **OWASP Top 10** | The most common and impactful web application security risks — essential for AppSec |
+| **PCI DSS** | Required for anyone handling payment card data |
+| **HIPAA** | US healthcare data privacy/security requirements |
+| **GDPR** | EU data protection regulation, relevant anywhere EU citizens' data is processed |
+| **SOC 2** | Audit framework often required by SaaS vendors to prove security practices to customers |
+
+**Tip for interviews:** you're rarely expected to have a framework memorized. What matters is knowing *what problem it solves* and *when you'd reach for it*.
+
+---
+
+## 3. Core Security Domains
+
+Cybersecurity isn't one job — it's a collection of specializations. Understanding the landscape helps you figure out where you want to land.
+
+### Network Security
+Firewalls, segmentation, VPNs, IDS/IPS, secure network architecture. Foundational for almost every other domain — worth learning well even if you specialize elsewhere.
+
+### Application Security (AppSec)
+Secure coding practices, code review, SAST/DAST tooling, the OWASP Top 10, secure SDLC. Increasingly in demand as organizations shift security earlier ("shift left"). Tools like Burp Suite, Nikto, and sqlmap (§29) are the standard hands-on toolkit for testing web apps in a lab setting.
+
+### Cloud Security
+Securing AWS/Azure/GCP environments — IAM policies, misconfigurations, shared responsibility model, cloud-native monitoring. One of the fastest-growing subfields; worth prioritizing if you're early in your studies.
+
+### Identity & Access Management (IAM)
+Authentication systems, SSO, MFA, privileged access management, directory services (Active Directory/Entra ID). A common attack path in real breaches, and a common entry point role.
+
+### Security Operations (SOC / Blue Team)
+Monitoring, SIEM tools, alert triage, log analysis. Often the most accessible entry-level path into the field.
+
+### Incident Response (IR)
+Detecting, containing, and recovering from active security incidents. Usually a step up from SOC analyst work, sometimes combined with it.
+
+### Governance, Risk & Compliance (GRC)
+Policy, risk assessments, audits, regulatory compliance. Less hands-on-keyboard, more process and communication — good fit if you like the "translate security into business language" side of things.
+
+### Offensive Security (Red Team / Pentesting)
+Authorized simulated attacks to find weaknesses before real adversaries do. Popular target for students, but often requires foundational blue-team or sysadmin experience first.
+
+### Digital Forensics
+Investigating what happened after an incident — recovering and analyzing evidence from systems, often overlaps with IR and legal/law enforcement work.
+
+---
+
+## 4. The Attacker's Playbook (Conceptual, Not Operational)
+
+Understanding attacker methodology helps you think defensively. This is the general shape, not a how-to:
+
+1. **Reconnaissance** — gathering information about the target
+2. **Initial access** — phishing, exploiting a vulnerability, stolen credentials, etc.
+3. **Execution & persistence** — running malicious code, maintaining access
+4. **Privilege escalation** — gaining higher-level permissions
+5. **Lateral movement** — spreading through the network
+6. **Exfiltration / impact** — stealing data, deploying ransomware, disrupting operations
+
+MITRE ATT&CK maps each of these stages to real, observed techniques — it's worth browsing (attack.mitre.org) to see how abstract stages map to concrete detection opportunities.
+
+---
+
+## 5. Incident Response Lifecycle
+
+The NIST-based phases most IR programs follow:
+
+1. **Preparation** — policies, tooling, training, before anything happens
+2. **Detection & Analysis** — identifying that an incident occurred and scoping it
+3. **Containment, Eradication & Recovery** — stopping the bleeding, removing the threat, restoring systems
+4. **Post-Incident Activity** — lessons learned, updating defenses
+
+Even outside a formal IR role, understanding this lifecycle helps you talk credibly about "what would you do if..." interview scenarios.
+
+---
+
+## 6. Risk Management Basics
+
+- **Identify** assets and what could go wrong
+- **Assess** likelihood and impact
+- **Treat** risk: accept, mitigate, transfer (e.g., insurance), or avoid
+- **Monitor** continuously — risk isn't a one-time assessment
+
+Being able to talk about *why* a control matters in terms of risk (not just "because best practice says so") is a strong signal in interviews.
+
+---
+
+## 7. Tooling Landscape (Categories to Know)
+
+You don't need hands-on expertise in all of these yet, but recognizing categories helps you navigate job postings:
+
+- **SIEM** (Security Information and Event Management) — e.g., Splunk, Microsoft Sentinel, Elastic
+- **EDR/XDR** (Endpoint Detection & Response) — e.g., CrowdStrike, SentinelOne, Defender for Endpoint
+- **Vulnerability scanners** — e.g., Nessus, Qualys
+- **SAST/DAST** (static/dynamic app security testing) — e.g., Semgrep, Burp Suite (also used offensively)
+- **Firewalls / IDS/IPS** — e.g., Palo Alto, Suricata, Snort
+- **SOAR** (Security Orchestration, Automation & Response) — automates repetitive IR/SOC tasks
+- **Ticketing/case management** — Jira, ServiceNow (for tracking incidents/findings)
+
+---
+
+## 8. Getting Hands-On (as a Student)
+
+Reading frameworks only gets you so far — hiring managers want to see applied skill.
+
+- **Home lab** — spin up VMs (VirtualBox/Proxmox), practice segmenting a network, break and fix things
+- **Capture the Flag (CTF)** — platforms like TryHackMe, HackTheBox, picoCTF for structured, guided practice
+- **Open-source contribution** — even small contributions to security tooling projects build credibility
+- **Write-ups** — document what you learn (blog, GitHub) — this doubles as a portfolio
+- **Internships / SOC analyst tier-1 roles** — often the most realistic entry point into paid security work
+
+---
+
+## 9. Certifications by Career Stage
+
+| Stage | Common Certs |
+|---|---|
+| **Entry-level / foundational** | CompTIA Security+, Google Cybersecurity Certificate, CompTIA Network+ |
+| **Early specialization** | CompTIA CySA+ (blue team), eJPT (offensive, entry pentest) |
+| **Intermediate** | CEH, GSEC, AWS/Azure security certs (cloud track) |
+| **Offensive / advanced** | OSCP (widely respected, hands-on), GPEN |
+| **GRC / management track** | CISSP (usually needs experience to sit for), CISM |
+
+Certs open doors, especially early on, but they're not a substitute for demonstrable hands-on skill — pair them with labs and projects.
+
+---
+
+## 10. Continuous Learning Resources
+
+- **attack.mitre.org** — attacker technique reference
+- **owasp.org** — application security guidance and Top 10
+- **nist.gov/cyberframework** — NIST CSF resources
+- **KrebsOnSecurity, The Record, Dark Reading** — industry news to stay current
+- **r/cybersecurity, r/AskNetsec** — community Q&A (verify advice against primary sources)
+- Vendor blogs (CrowdStrike, Mandiant/Google, Microsoft Security) — real-world threat intel write-ups, often excellent free learning material
+
+---
+
+## 11. Networking & Protocols Cheat Sheet
+
+**OSI Model (7 layers, top to bottom):**
+Application → Presentation → Session → Transport → Network → Data Link → Physical
+(Mnemonic: "All People Seem To Need Data Processing")
+
+**TCP/IP Model (simplified, 4 layers):** Application → Transport → Internet → Network Access
+
+**Common ports worth memorizing, split by how they typically show up in the field:**
+
+### Commonly Targeted by Attackers
+These are the ports that show up most in scans, brute-force attempts, and real-world breach reports — often because they're unencrypted, frequently misconfigured, or exposed with weak/default credentials.
+
+| Port | Protocol | Why It's a Common Target |
+|---|---|---|
+| 21 | FTP | Frequently allows anonymous login; credentials sent in plaintext |
+| 23 | Telnet | Unencrypted remote shell — credentials and traffic fully exposed |
+| 25 | SMTP | Misconfigured servers can be abused as open relays for spam/phishing |
+| 53 | DNS | Used for amplification DDoS attacks and as a covert C2/exfiltration channel |
+| 161/162 | SNMP | Often left with default "public"/"private" community strings, exposing device info |
+| 445 | SMB | Historic target for major worm outbreaks (e.g., WannaCry via EternalBlue); common lateral-movement path |
+| 1433 | MSSQL | Frequently targeted with default credentials or SQL injection |
+| 3306 | MySQL | Often exposed with weak/default credentials |
+| 3389 | RDP | Heavily brute-forced; also the target of notable exploits like BlueKeep |
+| 5432 | PostgreSQL | Similar exposure risk to other databases when left internet-facing |
+| 6379 | Redis | Frequently deployed with **no authentication by default** — a common easy win in real breaches |
+| 27017 | MongoDB | Historically exposed with no authentication by default, leading to mass data-exposure incidents |
+
+### Commonly Used for Administration
+The ports you'll interact with regularly doing legitimate IT/security work — configuring systems, managing infrastructure, and day-to-day operations.
+
+| Port | Protocol | Administrative Use |
+|---|---|---|
+| 22 | SSH | Standard secure remote administration for Linux/network devices |
+| 53 | DNS | Core name resolution — every network depends on it |
+| 67/68 | DHCP | Automatic IP address assignment across a network |
+| 80/443 | HTTP/HTTPS | Web-based admin consoles for countless devices and platforms (443 preferred — encrypted) |
+| 123 | NTP | Keeps system clocks in sync — critical for accurate log correlation |
+| 143/993 | IMAP/IMAPS | Standard mail retrieval/sync for end users |
+| 389/636 | LDAP/LDAPS | Directory service queries — user/group lookups, authentication backend |
+| 3389 | RDP | Standard remote administration for Windows systems |
+| 5985/5986 | WinRM (HTTP/HTTPS) | PowerShell remoting for Windows administration |
+
+**Notice the overlap** — SSH, RDP, DNS, and SNMP appear on both lists. That's not a coincidence: the most heavily *administered* protocols are often also the most heavily *attacked*, precisely because they're guaranteed to be present and reachable in most environments. This is exactly why hardening these specific services (disabling default creds, restricting source IPs, enforcing MFA on RDP/SSH, etc.) delivers outsized security value.
+
+**Tool tie-in:** `nmap` (covered in full in §29) is the standard tool for discovering which of these ports are open and what's listening on them — worth practicing against your own home lab.
+
+**Protocols worth understanding at a conceptual level:**
+- **TLS/SSL** — encrypts traffic in transit; know the handshake exists even if you don't need every detail yet
+- **DNS** — how names resolve to IPs; a common exfiltration and C2 channel, so DNS logs matter a lot in IR
+- **ARP** — resolves IP to MAC address on a local network; spoofing this is a classic local network attack
+- **SMB** — Windows file sharing; historically tied to major worm outbreaks (e.g., WannaCry exploited SMB)
+- **Kerberos** — Windows/AD authentication protocol; understanding the ticket-based flow is essential for AD security work
+
+---
+
+## 12. Command-Line & Tool Cheat Sheets
+
+**Linux investigation basics:**
+```
+ps aux                     # running processes
+netstat -tulnp / ss -tulnp # listening ports and owning processes
+who / last                 # logged-in and recent login history
+grep -i "failed" auth.log  # search logs for keyword (case-insensitive)
+awk '{print $1}' file.log  # extract a column from structured log output
+find / -mtime -1           # files modified in the last 24 hours
+tail -f /var/log/syslog    # live-tail a log file
+```
+
+**Windows / PowerShell basics:**
+```
+Get-Process                                  # running processes
+Get-NetTCPConnection                         # active network connections
+Get-EventLog -LogName Security -Newest 50    # recent security log entries
+Get-LocalUser / Get-LocalGroupMember Administrators
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625}  # failed logons
+```
+
+**Wireshark display filters (analysis, not capture manipulation):**
+```
+ip.addr == 10.0.0.5        # traffic to/from a specific host
+tcp.port == 443            # traffic on a specific port
+http.request               # HTTP requests only
+dns                        # DNS traffic only
+tcp.flags.syn == 1 && tcp.flags.ack == 0   # SYN packets (connection attempts)
+```
+
+**Regex patterns useful for log parsing:**
+```
+\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}   # match an IPv4 address
+\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b  # match an email address
+```
+
+---
+
+## 13. Windows Security Event ID Reference
+
+The handful of Event IDs that show up constantly in log analysis and IR work:
+
+| Event ID | Meaning |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
+| 4634 | Logoff |
+| 4648 | Logon using explicit credentials (often flags lateral movement) |
+| 4672 | Special privileges assigned to new logon (admin-level access) |
+| 4688 | New process created |
+| 4720 | User account created |
+| 4726 | User account deleted |
+| 4732 | Member added to a security-enabled local group |
+| 4740 | Account locked out |
+| 7045 | New service installed (common persistence technique) |
+
+Worth keeping this table next to you during any Windows-log-analysis exercise or CTF — recognizing these on sight is a strong signal in SOC analyst interviews.
+
+---
+
+## 14. Log Analysis / SIEM Query Patterns (Tool-Agnostic)
+
+These are shaped as investigative *questions* — translate the logic into whatever query language your SIEM uses (SPL for Splunk, KQL for Sentinel, Lucene/EQL for Elastic):
+
+- **Failed login spikes:** filter to failed-auth events, group by source IP or account, sort descending — surfaces brute-force attempts
+- **Logon outside business hours:** filter successful logons where the timestamp falls outside expected working hours
+- **Unusual process lineage:** filter process-creation events where the parent process is unexpected (e.g., `winword.exe` spawning `powershell.exe` — classic phishing macro pattern)
+- **Rare outbound destinations:** group outbound connections by destination IP/domain, sort ascending by frequency — rare/first-seen destinations are worth reviewing
+- **New service or scheduled task creation:** filter for service-install or scheduled-task-creation events — common persistence mechanism
+
+**General query-building habit:** filter → group/aggregate → sort by frequency or rarity → investigate outliers. This pattern applies almost regardless of tool.
+
+---
+
+## 15. Cloud Security Checklist
+
+**IAM red flags to check for:**
+- Wildcard permissions (`*:*` or overly broad `Action`/`Resource` fields) on policies
+- Long-lived access keys instead of temporary/role-based credentials
+- Root/owner-level accounts used for daily operations instead of scoped roles
+- MFA not enforced on privileged accounts
+
+**Storage (S3-style buckets) checks:**
+- Public read/write access enabled unintentionally
+- No encryption at rest configured
+- No access logging enabled on the bucket
+
+**Logging sources to know:**
+- **AWS:** CloudTrail (API activity), VPC Flow Logs (network traffic), GuardDuty (threat detection)
+- **Azure:** Activity Log, Microsoft Defender for Cloud, Network Security Group flow logs
+- **GCP:** Cloud Audit Logs, VPC Flow Logs
+
+---
+
+## 16. Linux Permissions & Privilege Cheat Sheet
+
+**Reading permissions (`ls -l` output):**
+```
+-rwxr-xr--  1 user group  4096 Jan 1 12:00 file.sh
+```
+- First character: file type (`-` file, `d` directory, `l` symlink)
+- Next 9 characters: three permission triads — **owner**, **group**, **others**
+- Each triad is `r` (read), `w` (write), `x` (execute), or `-` (not granted)
+
+**Numeric (octal) shorthand:**
+| Value | Permission |
+|---|---|
+| 4 | read |
+| 2 | write |
+| 1 | execute |
+
+Add the values per triad — e.g., `chmod 754 file.sh` = owner rwx (7), group r-x (5), others r-- (4).
+
+**Common commands:**
+```
+chmod 750 file          # set permissions numerically
+chown user:group file   # change owner/group
+ls -la                  # list files including hidden, with permissions
+id                      # show current user's UID/GID and group memberships
+sudo -l                 # list what the current user is allowed to run with sudo
+```
+
+**Sudoers basics:**
+- `/etc/sudoers` (edit only with `visudo`, which validates syntax) controls who can run what as root
+- A line like `alice ALL=(ALL) ALL` grants alice full sudo rights; scoped lines (e.g., limiting to specific commands) follow least-privilege
+- Overly broad sudo grants (`NOPASSWD: ALL`) are a common misconfiguration worth flagging in any security review
+
+**Why this matters for security work:** misconfigured permissions (world-writable files, unnecessary SUID binaries, broad sudoers entries) are a classic privilege-escalation path. Recognizing them is core to both defensive hardening and understanding how attackers escalate access. Tools like `linpeas.sh` (§29) automate finding exactly these kinds of misconfigurations in a lab environment.
+
+---
+
+## 17. Active Directory: Defensive Concepts
+
+Active Directory (AD) is the identity backbone of most enterprise Windows environments, and it's one of the most common targets in real intrusions — understanding it from a detection standpoint is high-value even before you touch offensive tooling.
+
+**Core AD concepts:**
+- **Domain Controller (DC):** server that holds the AD database and handles authentication
+- **Objects:** users, computers, and groups, each with attributes and permissions
+- **Organizational Units (OUs):** containers used to organize objects and apply Group Policy
+- **Group Policy Objects (GPOs):** centrally push configuration/security settings to computers and users
+- **Kerberos:** AD's authentication protocol — users get a ticket-granting ticket (TGT), then service tickets, rather than sending passwords repeatedly
+
+**Common attack patterns to know defensively (what to watch for, not how to perform):**
+- **Kerberoasting** — requesting service tickets for accounts with weak passwords, then cracking them offline (tools like `john` or `hashcat`, §29, are what would be used against the extracted hashes). *Detection angle:* watch for unusual volumes of service ticket requests (Event ID 4769) from a single account.
+- **Pass-the-Hash / Pass-the-Ticket** — reusing stolen credential material instead of a plaintext password. *Detection angle:* logons using explicit credentials (4648) or anomalous logon patterns across hosts.
+- **Golden/Silver Ticket attacks** — forging Kerberos tickets after compromising key accounts. *Detection angle:* tickets with abnormally long lifetimes or inconsistent metadata; this is advanced detection territory typically handled by dedicated AD security tooling.
+- **DCSync** — an attacker with sufficient rights requests password data directly from a DC, mimicking normal replication traffic. *Detection angle:* replication requests from non-DC hosts.
+- **Excessive nested group memberships / stale privileged accounts** — not an "attack" per se, but the most common reason attacks succeed once inside; regularly auditing who has Domain Admin rights (and why) is one of the highest-value AD security practices.
+
+**Why this matters:** most AD compromises don't rely on exotic exploits — they rely on credential reuse, over-permissioned accounts, and weak monitoring. As a defender, auditing privilege sprawl and watching authentication logs gets you further than deep exploit knowledge early on.
+
+---
+
+## 18. Phishing & Social Engineering Red Flags
+
+Phishing remains the most common initial access vector in real-world breaches, and social-engineering awareness is tested constantly in entry-level interviews.
+
+**Email red flags:**
+- Sender address doesn't match the display name, or uses a lookalike domain (`micros0ft.com`, `paypal-secure.net`)
+- Urgency or fear-based language ("your account will be suspended," "action required immediately")
+- Requests for credentials, gift cards, wire transfers, or sensitive data — especially unusual ones
+- Generic greetings ("Dear Customer") on emails claiming to be from someone who'd know your name
+- Links where the visible text doesn't match the actual URL (hover to check, don't click)
+- Unexpected attachments, especially `.zip`, `.exe`, or macro-enabled Office files (`.docm`, `.xlsm`)
+- Inconsistent formatting, logos, or tone compared to legitimate prior communication
+
+**Broader social engineering patterns:**
+- **Pretexting** — a fabricated scenario used to extract information (e.g., "I'm from IT, I need your password to fix an issue")
+- **Vishing** — phone-based social engineering, often impersonating IT support or executives
+- **Smishing** — SMS-based phishing, common with fake delivery or bank alerts
+- **Business Email Compromise (BEC)** — impersonating an executive or vendor to redirect a payment or request sensitive action
+- **Tailgating** — following an authorized person through a secured physical door without their own badge
+
+**Why it works:** these attacks exploit trust, urgency, and authority rather than technical vulnerabilities — which is why user awareness training and verification procedures (e.g., "always confirm wire transfer requests via a second channel") are as important as technical email filtering.
+
+---
+
+## 19. CMD Prompt Troubleshooting Commands
+
+Basic Windows Command Prompt commands useful for general troubleshooting (network issues, system info, connectivity):
+
+```
+ipconfig /all           # show full network adapter configuration
+ipconfig /flushdns      # clear the local DNS cache
+ipconfig /release        
+ipconfig /renew         # release and renew a DHCP-assigned IP address
+ping <host>              # test basic connectivity to a host
+tracert <host>           # trace the network path (hops) to a host
+nslookup <host>          # query DNS resolution for a hostname
+netstat -ano              # show active connections and owning process IDs
+tasklist                  # list running processes
+taskkill /PID <pid> /F    # force-kill a process by PID
+sfc /scannow              # scan and repair corrupted Windows system files
+chkdsk C: /f               # check and fix disk errors on the C: drive
+systeminfo                # show detailed system configuration
+whoami /all                # show current user, groups, and privileges
+```
+
+---
+
+## 20. Basic Troubleshooting: Windows vs. macOS
+
+A quick side-by-side for common troubleshooting scenarios — useful both for general IT literacy and because entry-level security/helpdesk-adjacent roles expect familiarity with both.
+
+### No internet connectivity
+
+| Step | Windows | macOS |
+|---|---|---|
+| Check adapter status | `ipconfig /all`, or Settings → Network & Internet | System Settings → Network, or `ifconfig` in Terminal |
+| Flush DNS | `ipconfig /flushdns` | `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` |
+| Renew IP | `ipconfig /release` then `ipconfig /renew` | Network settings → toggle Wi-Fi off/on, or `sudo ipconfig set en0 DHCP` |
+| Test connectivity | `ping 8.8.8.8` | `ping 8.8.8.8` (same syntax, native Unix tool) |
+
+### System running slow / unresponsive
+
+| Step | Windows | macOS |
+|---|---|---|
+| Check resource usage | Task Manager (`Ctrl+Shift+Esc`) | Activity Monitor (Spotlight search) |
+| Kill a stuck process | `taskkill /PID <pid> /F` or via Task Manager | `kill -9 <pid>` in Terminal, or force-quit via Activity Monitor |
+| Check disk health | `chkdsk C: /f` | Disk Utility → First Aid |
+| Check startup items | Task Manager → Startup tab | System Settings → General → Login Items |
+
+### System file corruption / general instability
+
+| Step | Windows | macOS |
+|---|---|---|
+| Repair system files | `sfc /scannow` | `sudo /usr/libexec/repair_packages --verify --standard-pkgs /` (rare; usually reinstall via Recovery Mode instead) |
+| Safe mode boot | Hold Shift + Restart, or `msconfig` | Hold Shift at boot |
+| Reset to known-good state | System Restore | Time Machine restore, or reinstall macOS via Recovery (`Cmd+R` at boot) |
+
+### Checking installed software / running processes
+
+| Step | Windows | macOS |
+|---|---|---|
+| List installed apps | Settings → Apps, or `wmic product get name` (legacy) | `/Applications` folder, or `system_profiler SPApplicationsDataType` |
+| List running processes | `tasklist` | `ps aux` |
+| Check startup/login items (persistence check) | Task Manager → Startup, `Get-CimInstance Win32_StartupCommand` in PowerShell | System Settings → Login Items, or `launchctl list` |
+
+**Security-relevant note:** unfamiliar startup items or login items are a common persistence mechanism for malware on both platforms — checking them is a quick, useful triage step on either OS.
+
+---
+
+## 21. General Troubleshooting Methodology
+
+A systematic approach that applies whether you're fixing a printer or triaging a potential security incident:
+
+1. **Identify** — gather facts. What's the exact symptom? When did it start? What changed recently? Who/what is affected?
+2. **Isolate** — narrow the scope. Is it one user or many? One machine or the whole network? Reproduce it if possible.
+3. **Research** — check known issues, documentation, past tickets, vendor advisories before assuming it's novel
+4. **Test a hypothesis** — make one change at a time and verify the result; changing multiple things at once makes it impossible to know what fixed (or broke) it
+5. **Escalate if needed** — know your limits and escalation path (see §25) rather than spending hours stuck
+6. **Document** — record what happened and what fixed it (see §24) — this builds your own reference library over time
+7. **Follow up** — confirm the fix holds and the user/system is actually back to normal, not just "probably fine"
+
+**Common failure mode to avoid:** jumping straight to a fix based on a guess before confirming the actual scope and cause. A few minutes of identification saves a lot of wasted troubleshooting.
+
+---
+
+## 22. Common Helpdesk / Entry-Level Support Scenarios
+
+**Password reset / account lockout:**
+- Verify identity per your org's policy before resetting (this is a common social-engineering target — see §18)
+- Check if the lockout is from repeated failed attempts (possible brute-force indicator) vs. a forgotten password
+- In AD environments: `Unlock-ADAccount` or via Active Directory Users and Computers GUI
+- Note repeated lockouts on the same account as a pattern worth flagging to security, not just resetting repeatedly
+
+**VPN connectivity issues:**
+- Confirm credentials and MFA are working independently of the VPN client
+- Check client version — outdated VPN clients are a common, boring cause
+- Verify the user's local internet connection works before troubleting VPN specifically
+- Check for conflicting network adapters or a stale routing table (`route print` on Windows)
+
+**Printer issues:**
+- Confirm the printer is powered on and network-reachable (`ping <printer IP>`)
+- Clear the print queue if jobs are stuck (`services.msc` → restart Print Spooler on Windows)
+- Reinstall/update the printer driver if a queue clear doesn't resolve it
+- Check for a full paper tray sensor or offline status before assuming a software issue
+
+**Email / Outlook issues:**
+- Check mailbox size/quota — a full mailbox is one of the most common "email isn't working" causes
+- Verify account isn't locked or flagged (also worth checking for signs of compromise — see IOC note below)
+- Rebuild the local Outlook profile/OST file for corruption issues rather than reinstalling Office outright
+- If a user reports emails they didn't send: treat as a possible account compromise, not just an "oops," and escalate per §25
+
+**Browser issues:**
+- Clear cache/cookies for the specific site first, not the whole browser, when possible
+- Try an incognito/private window to rule out extensions
+- Check for outdated browser version or a known extension conflict
+- Unexpected redirects, pop-ups, or a changed homepage can indicate adware/malware — don't dismiss as "just a glitch"
+
+**Slow computer / performance complaints:**
+- Check Task Manager/Activity Monitor for one process consuming disproportionate CPU/memory (see §20)
+- Rule out a pending Windows Update or disk-full condition before deeper investigation
+- Unexplained high CPU from an unfamiliar process is also a malware indicator worth escalating if it doesn't have an obvious explanation
+
+---
+
+## 23. Malware Types & Indicators Glossary
+
+| Type | What It Does | Common Indicators |
+|---|---|---|
+| **Virus** | Attaches to legitimate files/programs, spreads when the host file runs | Files growing in size unexpectedly, programs crashing that worked before |
+| **Worm** | Self-replicates across networks without needing a host file or user action | Sudden network slowdowns, unexpected outbound traffic spikes |
+| **Trojan** | Disguised as legitimate software, opens a backdoor once run | Unfamiliar processes, unexpected outbound connections, user recalls installing "something" |
+| **Ransomware** | Encrypts files and demands payment for the key | Files suddenly inaccessible/renamed with odd extensions, ransom note file appears |
+| **Spyware** | Covertly monitors and exfiltrates user activity/data | Unexplained slowdowns, unfamiliar browser toolbars, unusual outbound traffic |
+| **Adware** | Injects unwanted advertising, often bundled with free software | Excessive pop-ups, browser homepage/search engine changed without consent |
+| **Rootkit** | Hides its presence and other malware, often at a deep OS/kernel level | Very hard to detect by normal means — antivirus failing to run/update, inconsistent system behavior are red flags |
+| **Keylogger** | Records keystrokes to steal credentials | Often bundled with other malware; hard to detect without dedicated tooling |
+
+**General indicators of compromise (IOCs) worth recognizing regardless of malware type:**
+- Unexpected outbound network connections, especially to unfamiliar countries/IPs
+- New scheduled tasks or services the user/IT didn't create (see Event ID 7045, §13)
+- Antivirus/EDR disabled or failing to update
+- Unusual account activity (logins at odd hours, from odd locations)
+
+---
+
+## 24. Ticket & Incident Documentation Best Practices
+
+Good documentation is one of the most underrated skills in entry-level IT/security work — it's frequently evaluated in interviews and directly affects how fast issues get resolved.
+
+**A solid ticket/incident note includes:**
+- **What was reported** — the user's own words, plus the actual technical symptom if different
+- **Scope** — who/what is affected (one user, one machine, a department, etc.)
+- **Timeline** — when it started, when you were notified, when you acted
+- **Steps taken** — in order, including things that *didn't* work (saves the next person from repeating them)
+- **Root cause** (once known) — not just "restarted it and it worked," but *why* that fixed it if you can determine it
+- **Resolution & verification** — what fixed it, and how you confirmed it actually worked
+- **Follow-up items** — anything that needs monitoring or a longer-term fix
+
+**Habit worth building now:** write tickets as if someone with zero context will read them in six months — vague notes like "fixed issue" are far less useful than "cleared corrupted OST file, rebuilt Outlook profile, confirmed mail sync restored."
+
+---
+
+## 25. Escalation Guidelines: When a Ticket Becomes a Security Incident
+
+Not every IT issue is a security issue, but recognizing when one crosses that line — and escalating quickly — is one of the highest-value skills for someone stepping into entry-level security.
+
+**Escalate to security/IR (don't just "fix and close") when you see:**
+- A user reports sending money/gift cards/credentials after receiving a suspicious message
+- Antivirus/EDR alerts that weren't auto-remediated, or repeated alerts on the same host
+- A device showing signs from the IOC list in §23 without an obvious benign explanation
+- Multiple account lockouts in a short window, especially across different accounts
+- A user reporting they didn't send an email/message that appears to be from their account
+- Any request to bypass normal security controls "just this once," especially under pressure/urgency (a classic social-engineering pattern — see §18)
+- Evidence of data leaving the organization unexpectedly (large uploads, unfamiliar cloud storage sync, etc.)
+
+**When escalating, include:**
+- What you observed and when
+- What you've already done (don't take further remediation action yourself if it might destroy evidence — e.g., avoid wiping a machine before IR has looked at it)
+- Scope as best you understand it
+
+**Why this matters:** in a real SOC/helpdesk environment, the person who first touches an incident is often not the one who resolves it — their job is to recognize it, contain what's safe to contain, and hand it off with clear information. Knowing *when to stop and escalate* is as important as knowing how to fix things yourself.
+
+---
+
+## 26. Mobile Device (iOS / Android) Basic Troubleshooting
+
+Increasingly relevant as BYOD and mobile device management (MDM) become standard in helpdesk work.
+
+| Issue | iOS | Android |
+|---|---|---|
+| Frozen/unresponsive | Hold Side + Volume Down (or Home, on older models) to force restart | Hold Power (+ Volume Down on some models) to force restart |
+| App misbehaving | Force-close via App Switcher, then reopen; reinstall if it persists | Force-stop via Settings → Apps, then reopen; clear cache/data if it persists |
+| No connectivity | Toggle Airplane Mode; check Settings → Wi-Fi/Cellular; forget and rejoin network | Toggle Airplane Mode; check Settings → Network & Internet; forget and rejoin network |
+| Storage full | Settings → General → iPhone Storage (shows what's using space) | Settings → Storage (shows breakdown by app/category) |
+| Suspected compromise/unwanted profile | Settings → General → VPN & Device Management (check for unfamiliar profiles) | Settings → Security → Device Admin Apps (check for unfamiliar admin apps) |
+| MDM enrollment check | Settings → General → VPN & Device Management | Settings → Security → check for Work Profile / Device Admin |
+
+**Security note:** an unfamiliar configuration profile (iOS) or device admin app (Android) the user doesn't recognize installing is a legitimate red flag worth escalating, not just removing and moving on — same logic as an unfamiliar Windows startup item (§20).
+
+---
+
+## 27. Acronym Glossary (Quick Lookup)
+
+| Acronym | Meaning |
+|---|---|
+| SIEM | Security Information and Event Management |
+| EDR/XDR | Endpoint (Extended) Detection and Response |
+| SOC | Security Operations Center |
+| IR | Incident Response |
+| IOC | Indicator of Compromise |
+| TTP | Tactics, Techniques, and Procedures |
+| MFA | Multi-Factor Authentication |
+| SSO | Single Sign-On |
+| IAM | Identity and Access Management |
+| GRC | Governance, Risk, and Compliance |
+| PII | Personally Identifiable Information |
+| PHI | Protected Health Information |
+| DLP | Data Loss Prevention |
+| MDM | Mobile Device Management |
+| VPN | Virtual Private Network |
+| DNS | Domain Name System |
+| DHCP | Dynamic Host Configuration Protocol |
+| LDAP | Lightweight Directory Access Protocol |
+| SOAR | Security Orchestration, Automation, and Response |
+| SLA | Service Level Agreement (common in helpdesk ticketing) |
+| CVE | Common Vulnerabilities and Exposures |
+| CVSS | Common Vulnerability Scoring System |
+| BEC | Business Email Compromise |
+| C2 | Command and Control (attacker infrastructure) |
+
+---
+
+## 28. Entry-Level Interview Prep: Common Questions
+
+**"Walk me through your troubleshooting process."**
+Reference §21 — identify, isolate, research, test one change at a time, escalate if needed, document. Interviewers are listening for *structure*, not a specific right answer.
+
+**"What would you do if a user says they clicked a suspicious link?"**
+Strong answer shape: don't panic the user, but treat it seriously — isolate the machine from the network if possible, don't let them "just restart and see," escalate per §25, and preserve rather than delete anything that might be evidence.
+
+**"How do you prioritize multiple tickets at once?"**
+Talk about impact and scope (one user vs. whole department), and whether something has security implications — a single locked-out account is lower priority than a company-wide email compromise indicator.
+
+**"Tell me about a time you didn't know the answer to a problem."**
+Entry-level interviewers expect this — they're evaluating whether you research methodically (documentation, vendor resources, asking the right person) rather than guessing or freezing up.
+
+**"What's the difference between a vulnerability, a threat, and a risk?"**
+- **Vulnerability** — a weakness that could be exploited
+- **Threat** — something/someone that could exploit it
+- **Risk** — the potential impact if the threat exploits the vulnerability (likelihood × impact)
+
+**General tip:** for entry-level roles, interviewers weigh *how you think* about a problem more heavily than whether you already know the exact fix — the structured-thinking sections above (§21, §25) are as much interview prep as they are on-the-job reference.
+
+---
+
+## 29. Kali Linux / Common Security Tools Reference
+
+Kali Linux ships with hundreds of tools — you don't need all of them, but recognizing the major ones by category (and basic usage) will make labs, CTFs, and job postings much less overwhelming.
+
+### Reconnaissance & Enumeration
+```
+whois <domain>              # registration info for a domain
+nslookup / dig <domain>     # DNS record lookups
+theHarvester -d <domain> -b all   # gather emails/subdomains from public sources
+```
+
+### Network & Port Scanning
+```
+nmap -sV <target>           # scan for open ports and service versions
+nmap -A <target>            # aggressive scan: OS detection, versions, scripts, traceroute
+nmap -p- <target>           # scan all 65535 ports
+nmap --script vuln <target> # run NSE scripts to flag known vulnerabilities
+```
+`nmap` is the single most important tool to be genuinely comfortable with — it shows up in almost every lab, CTF, and real-world network assessment.
+
+### Traffic Analysis & Sniffing
+```
+wireshark            # GUI packet capture and analysis (filters covered in §12)
+tcpdump -i eth0       # command-line packet capture
+tcpdump -i eth0 port 443   # capture traffic on a specific port
+```
+
+### Vulnerability Scanning
+```
+nikto -h <target_url>       # web server vulnerability scanner
+openvas / greenbone         # full vulnerability scanning platform (GUI-driven)
+```
+
+### Web Application Testing
+```
+burpsuite                   # intercepting proxy for manual web app testing (industry standard)
+gobuster dir -u <url> -w <wordlist>   # directory/file brute-forcing on a web server
+sqlmap -u <url> --batch      # automated SQL injection testing
+```
+
+### Password Attacks & Cracking
+```
+hydra -l <user> -P <wordlist> <target> ssh   # online brute-force against a service
+john --wordlist=<wordlist> <hashfile>        # offline password hash cracking
+hashcat -m <hash_type> -a 0 <hashfile> <wordlist>   # GPU-accelerated hash cracking
+```
+
+### Exploitation Frameworks
+```
+msfconsole                  # launch the Metasploit Framework
+search <cve or keyword>     # find relevant modules within msfconsole
+use <module_path>           # select an exploit/auxiliary module
+```
+Metasploit is standard across CTFs and OSCP-style labs — worth learning the workflow (search → use → set options → run) even before you're crafting anything custom.
+
+### Wireless Testing
+```
+airmon-ng start wlan0       # put a wireless adapter into monitor mode
+airodump-ng wlan0mon        # capture nearby wireless traffic/networks
+aircrack-ng <capture_file>  # attempt to crack captured WPA/WEP handshakes
+```
+
+### Post-Exploitation / Privilege Escalation Enumeration
+```
+linpeas.sh                  # automated Linux privilege-escalation enumeration script
+winpeas.exe                 # Windows equivalent of linPEAS
+```
+These scripts *enumerate and report* misconfigurations (bad permissions, weak sudoers entries, etc. — tying back to §16) rather than exploit anything themselves; they're a fast way to see what a real assessment would flag.
+
+**A note on how to use this section responsibly:** every tool above is intended for use in labs, CTFs, or environments you're explicitly authorized to test (TryHackMe, HackTheBox, your own home lab, or a signed engagement). Running these against systems you don't own or have written permission to test is illegal in most jurisdictions, regardless of intent. The value of learning these tools for a career like yours is in controlled environments where you build the muscle memory and understanding — the authorization step is what turns "hacking" into "security testing."
+
+---
+
+## Quick-Reference Summary
+
+- Security's job is to protect **confidentiality, integrity, and availability**
+- Frameworks (NIST, ISO 27001, CIS, MITRE ATT&CK) give you shared vocabulary and structure
+- The field splits into domains (network, app, cloud, IAM, SOC, IR, GRC, offensive, forensics) — explore before specializing
+- Understanding attacker methodology helps you think defensively
+- Hands-on labs, CTFs, and write-ups matter as much as certifications for breaking in
+- Start with Security+, build a home lab, and target SOC analyst or similar entry roles
+- Keep the protocol, port, and Event ID tables (§11–13) handy during labs — recognizing them on sight is a real interview and job signal
+- Practice the filter → group → sort investigative pattern (§14) regardless of which SIEM you end up using
+- Permissions/sudoers issues (§16) and AD credential/privilege abuse (§17) are behind most real-world compromises — more so than exotic exploits
+- Phishing (§18) is still the top initial-access vector; knowing the red flags cold is both a career skill and a personal one
+- General OS troubleshooting fluency (§19–20) across Windows and macOS is expected baseline knowledge for almost any IT/security entry role
+- A consistent methodology — identify, isolate, research, test, escalate, document (§21) — matters more in interviews than knowing every fix
+- Most entry-level tickets (§22) are mundane until they aren't — know the signs that turn a routine issue into a security escalation (§25)
+- Document like someone with zero context will read it in six months (§24) — this habit compounds fast
+- Keep the acronym glossary (§27) and malware glossary (§23) as quick lookups when jargon in a ticket or job posting isn't familiar yet
+- The Kali toolkit (§29) — especially `nmap`, Wireshark, and the linPEAS/John/Hashcat family — is worth practicing hands-on in your home lab or CTF platform, always within authorized environments
